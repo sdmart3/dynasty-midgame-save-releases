@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.2.8
+
+### Added
+- **It installs as a DLL mod in Football Mod Manager now.** Dynasty Midgame Save comes as two downloads: the mod
+  itself, which you import under **DLL mods** and tick, and this app, which is optional. Nothing is copied into your
+  game folder and nothing is injected. Everything the mod writes lives in one folder of your own,
+  `%LOCALAPPDATA%\Dynasty Midgame Save\dlpkg\`, so removing the mod in the manager leaves your settings, your logs
+  and your suspended games exactly where they are.
+- **The app understands that install.** Older versions only knew the Mod Manager plugin layout. On a DLL mod install
+  they kept asking you to find a Mod Manager folder that was never going to be the right one, and the game list stayed
+  empty even though the mod was recording perfectly well. The app now finds the mod by itself once the game has been
+  started with it ticked, and before that first launch Home offers **"It is a DLL mod"** so you can say so. The
+  **Folders in use** card always names the folder it is really reading.
+- The Mod Manager plugin install still works and still updates from the app. With both installed the app does not
+  quietly pick one: it says so, names both folders, and tells you which one it is reading.
+
+### Fixed
+- **A game that goes to overtime is no longer lost.** Dynasty Midgame Save records the situation at every snap, but it
+  can only put quarters 1 to 4 back. Once a game reached overtime it kept recording anyway, overwriting the last file
+  it could actually resume. Arming one of those looked like it worked and then started a fresh game, with no message
+  unless the app happened to be open.
+  - The recording now **holds at the last snap of regulation** instead of overwriting it.
+  - The library refuses an overtime file and says so, instead of arming it.
+- **So an overtime game comes back.** Resume it and you start at that last play of regulation, score and clock as they
+  were then, and the game goes to overtime on its own from there - its own coin toss, its own starting spot. You play
+  the end of regulation again to get there: the play that tied the game happens again, and like any replayed play it
+  can turn out differently. A game in a second or third overtime replays the earlier ones.
+- An overtime file recorded by 0.2.7 or older cannot be recovered - the file it would have resumed was already
+  overwritten. Those are refused with a message now instead of starting a fresh game. Sorry about the games this cost.
+- Starting a game directly in overtime is not in this version.
+
+### Updated
+- **Works on the 12-10 game update.** Dynasty Midgame Save checks the game's code before it changes anything, and the
+  12-10 update moved that code. This version knows the new layout, so every part installs on it. It still works on the
+  11-17 and 10-29 updates, and on the older builds it already supported.
+
 ## 0.2.7
 
 ### Updated
