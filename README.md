@@ -39,14 +39,48 @@ You don't need a `.fbmod`.
 ## What you need
 
 - **College Football 27 on PC.**
-- **The Mod Manager**, set up for College Football 27. Dynasty Midgame Save only runs when you start the game from the Mod
-  Manager.
+- **A mod manager**, set up for College Football 27. Dynasty Midgame Save only runs when you start the game from one.
+  **Football Mod Manager** loads it as a DLL mod, which is the simplest way; the older Mod Manager loads it as a
+  plugin, and the app installs that for you.
+
+There are two downloads:
+
+| Download | What it is |
+|---|---|
+| the `-dllmod` zip | **The mod.** This is the part that records and resumes your games. Required. |
+| the `-app` zip | **The app.** The window that lists your suspended games, arms the one you want back, builds situations and edits the settings. Optional: the mod works without it. |
+
+Use the same version of both. They talk to each other through files whose contents change between versions.
 
 ---
 
 ## Install
 
-### With the app (recommended)
+### As a DLL mod (recommended)
+
+1. Close the game.
+2. In **Football Mod Manager**, click **DLL mods**, then **Import**, and choose the `-dllmod` zip.
+3. **Tick it.** It arrives switched off, and that is a separate click which is easy to miss.
+4. Start College Football 27 the way you always do. The manager's row for it reads **Loaded** once the game has it.
+
+Nothing is copied into your game folder, nothing is injected, and there is no folder to point anything at. Everything
+Dynasty Midgame Save writes lives in one folder of your own:
+
+```
+%LOCALAPPDATA%\Dynasty Midgame Save\dlpkg\
+```
+
+Removing the mod in the manager leaves that folder alone, so your settings, your logs and your suspended games all
+survive. Put the mod back later and it picks them up again.
+
+Then unzip the `-app` download anywhere you like and run `Dynasty Midgame Save.exe` inside it. Once the game has been
+started once with the mod ticked, the app finds everything by itself: no folder to choose, nothing to install. Home
+says **managed for you**, and the **Folders in use** card names the folder it is really reading.
+
+Opening the app before that first launch, Home offers **"It is a DLL mod"**. Click it and the app stops asking you to
+find a Mod Manager folder.
+
+### On the older Mod Manager, with the app
 
 1. Close the game.
 2. Unzip the Dynasty Midgame Save download anywhere you like (not into the Mod Manager or the game folder), then open
@@ -66,8 +100,8 @@ The **Folders in use** card on Home shows each folder, with buttons to open, cha
 
 ### By hand
 
-The download includes a `Manual install` folder with a `Plugins` folder inside. Copy that `Plugins` folder into your
-Mod Manager folder, so that you end up with:
+The app carries the files it installs. Inside the folder you unzipped, open `resources\payload`, and copy the
+`Plugins` folder from there into your Mod Manager folder, so that you end up with:
 
 ```
 <Mod Manager folder>\Plugins\MidgameSavePlugin.dll
@@ -498,6 +532,19 @@ wait and `dup_pick = 0` turns the picking off, which is how 0.1.2 behaved. An ol
 
 ## Where things are
 
+Installed as a DLL mod:
+
+| Where | What |
+|---|---|
+| `%LOCALAPPDATA%\Dynasty Midgame Save\dlpkg\` | `midgamesave.ini` (settings), the logs, the status file the app reads, and the files the game writes: `resume-last.ini` (the situation) and `resume-stats.ini` (the stats) |
+| `%LOCALAPPDATA%\Dynasty Midgame Save\dlpkg\pending\` | Games you quit while the app was closed, and finished games that have not reached your dynasty hub yet, waiting for the app to add them to Games (it empties this folder) |
+| `%APPDATA%\MidgameSave\games\` | Your saved games, one folder each |
+| `%APPDATA%\MidgameSave\situations\` | Your saved situations |
+
+The mod's own folder in the manager is never written to, which is why removing it takes nothing of yours with it.
+
+Installed as a Mod Manager plugin:
+
 | Where | What |
 |---|---|
 | `<Mod Manager>\Plugins\MidgameSave\` | The DLL, `midgamesave.ini` (settings), `plugin.cfg`, the logs, and the files the game writes: `resume-last.ini` (the situation) and `resume-stats.ini` (the stats) |
@@ -510,7 +557,12 @@ wait and `dup_pick = 0` turns the picking off, which is how 0.1.2 behaved. An ol
 
 ## Uninstall
 
-On Home, under **Installation**, click **Uninstall**. This removes the plugin and the DLL from the Mod Manager. Games still
+Installed as a DLL mod: remove it in **Football Mod Manager**, under **DLL mods**. That takes away everything the
+manager put there and nothing else. Your settings, your logs and your suspended games stay in
+`%LOCALAPPDATA%\Dynasty Midgame Save\dlpkg\` and `%APPDATA%\MidgameSave\`, ready if you install it again. To
+remove those too, delete both folders and the app folder you unzipped.
+
+Installed as a Mod Manager plugin: on Home, under **Installation**, click **Uninstall**. This removes the plugin and the DLL from the Mod Manager. Games still
 waiting in the `pending` folder go into your library first. Your settings and the last recorded files go to a dated
 folder in `%APPDATA%\MidgameSave\backups\`, and your saved games stay in the app. Close the game first. To remove everything, also delete the `Dynasty Midgame Save` folder you unzipped and
 `%APPDATA%\MidgameSave`.
